@@ -406,7 +406,7 @@
         React.createElement('button', {
           onClick: function () { self.setState({ error: null }); },
           style: {
-            padding: '9px 16px', borderRadius: 4, border: 'none', cursor: 'pointer',
+            padding: '9px 16px', borderRadius: 4, cursor: 'pointer',
             background: 'transparent', border: P.panelBorder, color: P.muted, fontWeight: 600, fontSize: 13,
           },
         }, 'Try again'),
