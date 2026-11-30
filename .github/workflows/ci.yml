@@ -1,21 +1,23 @@
 name: CI
 
-# Tests and the linter on every pull request (DEV-2640). Nothing runs on a push to main: the pull
-# request already ran the same checks. Drafts wait until they are marked ready.
+# Tests and the linter (DEV-2640) on every pull request and on every push to main: changes here
+# often land on main directly, and those pushes must be checked too. Drafts wait until marked ready.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   test:
-    if: github.event.pull_request.draft == false
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
